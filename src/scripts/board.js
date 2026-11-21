@@ -40,4 +40,25 @@ export class GameBoard {
     }
     return true;
   }
+
+  receiveAttack(atkCoordinates) {
+    if(!this.isOccupied([atkCoordinates])) return { result: "miss" };
+
+    const shipType = this.getShipAt(atkCoordinates);
+    const { ship } = this.ships[shipType];
+
+    ship.hit();
+
+    if(ship.isSunk()) return { result: "sunk", ship: shipType };
+    return { result: "hit", ship: shipType };
+  }
+
+  getShipAt(passedCoordinates) {
+    for(const [ship, { coordinates }] of Object.entries(this.ships)) {
+      if(coordinates.some((e) => this.equalArray(e, passedCoordinates))) {
+        return ship;
+      }
+    }
+    return null;
+  }
 }
