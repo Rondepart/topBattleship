@@ -33,4 +33,31 @@ describe("game board", () => {
     board.receiveAttack([8, 9]);
     expect(board.receiveAttack([9, 9])).toEqual({ result: "sunk", ship: "submarine"});
   });
+
+  test("records received attacks", () => {
+    board.placeShip("destroyer", [[6, 7], [7, 7]]);
+    board.receiveAttack([5, 7]);
+    board.receiveAttack([6, 7]);
+    expect(board.attacksReceived).toEqual([
+      { coordinates: [5, 7], result: "miss" }, 
+      { coordinates: [6, 7], result: "hit" }
+    ]);
+  });
+
+  test("detects an already attacked tile", () => {
+    board.placeShip("destroyer", [[6, 6], [6, 7]]);
+    board.receiveAttack([6, 7]);
+    expect(board.receiveAttack([6, 7])).toEqual({ result: "attacked" });
+  });
+
+  test("doesnt record a repeated attack", () => {
+    board.placeShip("destroyer", [[6, 6], [6, 7]]);
+    board.receiveAttack([6, 6]);
+    board.receiveAttack([6, 7]);
+    board.receiveAttack([6, 7]);
+    expect(board.attacksReceived).toEqual([
+      { coordinates:[6, 6], result: "hit" },
+      { coordinates:[6, 7], result: "hit" }
+    ]);
+  });
 })

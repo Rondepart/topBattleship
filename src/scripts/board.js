@@ -9,6 +9,7 @@ export class GameBoard {
       submarine: { ship: new Ship(3), coordinates: []},
       destroyer: { ship: new Ship(2), coordinates: []}
     }
+    this.attacksReceived = [];
   }
 
   placeShip(shipType, coordinates) {
@@ -42,12 +43,17 @@ export class GameBoard {
   }
 
   receiveAttack(atkCoordinates) {
-    if(!this.isOccupied([atkCoordinates])) return { result: "miss" };
-
+    if(this.isAlreadyAttacked(atkCoordinates)) return { result: "attacked" };
+    if(!this.isOccupied([atkCoordinates])) {
+      this.attacksReceived.push({ coordinates: atkCoordinates, result: "miss" });
+      return { result: "miss" }
+    }
+    
     const shipType = this.getShipAt(atkCoordinates);
     const { ship } = this.ships[shipType];
 
     ship.hit();
+    this.attacksReceived.push({ coordinates: atkCoordinates, result: "hit" });
 
     if(ship.isSunk()) return { result: "sunk", ship: shipType };
     return { result: "hit", ship: shipType };
@@ -60,5 +66,14 @@ export class GameBoard {
       }
     }
     return null;
+  }
+
+  isAlreadyAttacked(passedCoordinates) {
+    for(const { coordinates } of this.attacksReceived){
+      if(this.equalArray(coordinates, passedCoordinates)) {
+        return true;
+      }
+    }
+    return false;
   }
 }
