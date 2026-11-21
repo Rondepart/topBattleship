@@ -76,4 +76,11 @@ export class GameBoard {
     }
     return false;
   }
+
+  allShipSunk() {
+    for(const { ship } of Object.values(this.ships)) {
+      if(!ship.isSunk()) return false;
+    }
+    return true;
+  }
 }

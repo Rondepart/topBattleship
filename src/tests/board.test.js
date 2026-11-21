@@ -60,4 +60,44 @@ describe("game board", () => {
       { coordinates:[6, 7], result: "hit" }
     ]);
   });
+
+  test("detects all ships are sunk", () => {
+    const ships = {
+      carrier:    [[2, 7], [3, 7], [4, 7], [5, 7], [6, 7]],
+      battleship: [[9, 1], [9, 2], [9, 3], [9, 4]],
+      cruiser:    [[0, 5], [0, 6], [0, 7]],
+      submarine:  [[4, 2], [5, 2], [6, 2]],
+      destroyer:  [[0, 9], [1, 9]],
+    };
+    
+    for(const [ship, coordinates]  of Object.entries(ships)) {
+      board.placeShip(ship, coordinates);
+    }
+
+    for(const coordinatesList of Object.values(ships)) {
+      for(const coordinates of coordinatesList) {
+        board.receiveAttack(coordinates);        
+      }
+    }
+    expect(board.allShipSunk()).toBe(true);
+  });
+
+    test("detects if some ships are afloat", () => {
+    const ships = {
+      carrier:    [[2, 7], [3, 7], [4, 7], [5, 7], [6, 7]],
+      battleship: [[9, 1], [9, 2], [9, 3], [9, 4]],
+      cruiser:    [[0, 5], [0, 6], [0, 7]],
+      submarine:  [[4, 2], [5, 2], [6, 2]],
+      destroyer:  [[0, 9], [1, 9]],
+    };
+    
+    for(const [ship, coordinates]  of Object.entries(ships)) {
+      board.placeShip(ship, coordinates);
+    }
+
+    board.receiveAttack([0, 9]);
+    board.receiveAttack([1, 9]); 
+
+    expect(board.allShipSunk()).toBe(false);
+  });
 })
