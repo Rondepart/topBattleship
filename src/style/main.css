@@ -16,8 +16,15 @@
 }
 
 .board-container {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
   flex: 1;
   aspect-ratio: 1;
   max-width: 500px;
   border: 2px solid black;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid black;
 }

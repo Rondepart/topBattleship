@@ -1,0 +1,16 @@
+export const playerBoard = document.querySelector(".board-container-player");
+export const enemyBoard = document.querySelector(".board-container-enemy");
+
+export function renderBoardCell(container, cells = 10) {
+  container.replaceChildren();
+  for(let y = 0; y < cells; y++) {
+    for(let x = 0; x < cells; x++) {
+      const cell = document.createElement("div");
+      cell.classList.add("cell");
+      cell.dataset.x = x;
+      cell.dataset.y = y;
+      container.appendChild(cell);
+    }
+  }
+}
+
