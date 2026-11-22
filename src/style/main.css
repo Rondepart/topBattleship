@@ -1,0 +1,23 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main-wrapper {
+  padding: 0px 0.5rem;
+  padding-top: 0.5rem;
+  flex: 1;
+}
+
+.board-wrapper {
+  display: flex;
+  gap: 12rem;
+}
+
+.board-container {
+  flex: 1;
+  aspect-ratio: 1;
+  max-width: 500px;
+  border: 2px solid black;
+}
