@@ -14,3 +14,11 @@ export function renderBoardCell(container, cells = 10) {
   }
 }
 
+export function renderBoardShips(container, shipsCoordinates) {
+  for(const ship of shipsCoordinates) {
+    for(const [x, y] of ship) {
+      const cell = container.querySelector(`[data-x="${x}"][data-y="${y}"]`);
+      cell.classList.add("ship");
+    }
+  }
+}
