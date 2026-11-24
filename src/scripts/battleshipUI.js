@@ -1,5 +1,5 @@
-export const playerBoard = document.querySelector(".board-container-player");
-export const enemyBoard = document.querySelector(".board-container-enemy");
+export const player1Board = document.querySelector(".board-container-player");
+export const player2Board = document.querySelector(".board-container-enemy");
 
 export function renderBoardCell(container, cells = 10) {
   container.replaceChildren();
