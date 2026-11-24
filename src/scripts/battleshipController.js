@@ -38,6 +38,7 @@ UI.player2Board.addEventListener("click", (e) => {
   // attacking already attacked cell wont end turn
   if(result === "attacked") return;
   
+  UI.colorBoardCell(UI.player2Board, [x, y], result);
   if(player1.wonAgainst(player2)) {
     // put winning action here
   }
@@ -52,12 +53,14 @@ function computerTurn(player2) {
   if(!player2.turn) return;
   
   const [x, y] = player2.generateAttack(player1);
-  player2.attack(player1, [x, y]);
+  const { result } = player2.attack(player1, [x, y]);
+  
+  UI.colorBoardCell(UI.player1Board, [x, y], result);
   console.log("P2 attack:", player1.board.attacksReceived);
 
   if(player2.wonAgainst(player1)) {
     // put winning action here
-  };
+  }
 
   player2.endTurn();
   player1.startTurn();

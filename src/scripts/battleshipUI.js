@@ -22,3 +22,9 @@ export function renderBoardShips(container, shipsCoordinates) {
     }
   }
 }
+
+export function colorBoardCell(container, coordinates, result) {
+  const [x, y] = coordinates;
+  const cell = container.querySelector(`[data-x="${x}"][data-y="${y}"]`);
+  cell.classList.add(result);
+}
