@@ -1,5 +1,9 @@
 export const player1Board = document.querySelector(".board-container-player");
 export const player2Board = document.querySelector(".board-container-enemy");
+export const gameEndUI = document.querySelector(".game-end-ui");
+export const gameEndText = document.querySelector(".game-end-body");
+export const restartGame = document.querySelector(".restart-game");
+export const quitGame = document.querySelector(".quit-game");
 
 export function renderBoardCell(container, cells = 10) {
   container.replaceChildren();
@@ -27,4 +31,12 @@ export function colorBoardCell(container, coordinates, result) {
   const [x, y] = coordinates;
   const cell = container.querySelector(`[data-x="${x}"][data-y="${y}"]`);
   cell.classList.add(result);
+}
+
+export function showGameEndUI() {
+  gameEndUI.showModal();
+}
+
+export function closeGameEndUI() {
+  gameEndUI.close();
 }

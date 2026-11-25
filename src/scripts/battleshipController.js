@@ -30,8 +30,6 @@ function startGame() {
 
   UI.renderBoardShips(UI.player1Board, Object.values(ships));
   player1.startTurn();
-
-  UI.player2Board.addEventListener("click", (e) => { playerTurn(e, player1, player2)});
 }
 
 function playerTurn(e, player1, player2) {
@@ -47,7 +45,8 @@ function playerTurn(e, player1, player2) {
   
   UI.colorBoardCell(UI.player2Board, [x, y], result);
   if(player1.wonAgainst(player2)) {
-    // put winning action here
+    gameOver(player1, player2, "Player 1");
+    return;
   }
 
   console.log("P1 attack: ", player2.board.attacksReceived);
@@ -66,11 +65,28 @@ function computerTurn(computerPlayer, player) {
   console.log("P2 attack:", player.board.attacksReceived);
 
   if(computerPlayer.wonAgainst(player)) {
-    // put winning action here
+    gameOver(computerPlayer, player, "Computer player");
+    return;
   }
-
+  
   computerPlayer.endTurn();
   player.startTurn();
 }
 
+function gameOver(player1, player2, winnerText) {
+  UI.showGameEndUI();
+  UI.gameEndText.textContent = `${winnerText} wins`;
+  player1.endTurn();
+  player2.endTurn();
+  return
+}
+
+function resetGame() {
+  UI.closeGameEndUI();
+  startGame();
+}
+
+UI.player2Board.addEventListener("click", (e) => { playerTurn(e, player1, player2) });
+UI.restartGame.addEventListener("click", () => { resetGame() });
+UI.quitGame.addEventListener("click", () => { resetGame() });
 startGame();
