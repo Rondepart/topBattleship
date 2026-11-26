@@ -4,6 +4,10 @@ export const gameEndUI = document.querySelector(".game-end-ui");
 export const gameEndText = document.querySelector(".game-end-body");
 export const restartGame = document.querySelector(".restart-game");
 export const quitGame = document.querySelector(".quit-game");
+export const sections = document.querySelectorAll("[data-screen]");
+export const playComputerBtn = document.querySelector(".play-computer");
+export const setupStartBtn = document.querySelector(".setup-start");
+export const setupBoard = document.querySelector(".board-container-setup");
 
 export function renderBoardCell(container, cells = 10) {
   container.replaceChildren();
@@ -39,4 +43,10 @@ export function showGameEndUI() {
 
 export function closeGameEndUI() {
   gameEndUI.close();
+}
+
+export function showSection(name) {
+  for(const section of sections) {
+    section.hidden = section.dataset.screen !== name;
+  }
 }

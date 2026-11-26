@@ -86,7 +86,21 @@ function resetGame() {
   startGame();
 }
 
+function quitGame() {
+  UI.closeGameEndUI();
+  UI.showSection("start");
+}
+
+function setupBoard() {
+  UI.renderBoardCell(UI.setupBoard);
+  UI.showSection("setup");
+}
+
 UI.player2Board.addEventListener("click", (e) => { playerTurn(e, player1, player2) });
 UI.restartGame.addEventListener("click", () => { resetGame() });
-UI.quitGame.addEventListener("click", () => { resetGame() });
-startGame();
+UI.quitGame.addEventListener("click", () => { quitGame() });
+UI.playComputerBtn.addEventListener("click", () => { setupBoard() });
+UI.setupStartBtn.addEventListener("click", () => { 
+  UI.showSection("game");
+  startGame();
+});

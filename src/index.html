@@ -11,14 +11,28 @@
 
     </header>
     <main class="main-wrapper">
-      <div class="board-wrapper">
-        <div class="board-container board-container-player">
+      <!-- Start screen -->
+      <section class="start-screen" data-screen="start">
+        <h2 class="start-header">Choose your opponent</h2>
+        <button type="button" class="play-computer">vs Computer</button>
+      </section>
+      <!-- Setup screen -->
+      <section class="setup-screen" data-screen="setup" hidden>
+        <h2 class="setup-header">Place your ships</h2>
+        <div class="board-container board-container-setup"></div>
+        <button type="button" class="setup-start">Start Game</button>
+      </section>
+      <!-- Game screen -->
+      <section class="game-screen" data-screen="game" hidden>
+        <div class="board-wrapper">
+          <div class="board-container board-container-player">
+              
+          </div>
+          <div class="board-container board-container-enemy">
             
+          </div>
         </div>
-        <div class="board-container board-container-enemy">
-          
-        </div>
-      </div>
+      </section>
     </main>
   </div>
   <!-- Game Over Dialog -->
