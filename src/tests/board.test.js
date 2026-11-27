@@ -8,34 +8,34 @@ describe("game board", () => {
   });
 
   test("detects a non-existing ship type", () => {
-    expect(() => board.placeShip("boat", [[0, 0]])).toThrow("This ship does not exist");
+    expect(() => board.placeShip("boat", [0, 0])).toThrow();
   });
 
   test("detects ship placement & prevent placing ship in occupied coordinates", () => {
-    board.placeShip("destroyer", [[0, 1], [0, 2]]);
-    expect(() => board.placeShip("submarine", [[0, 1], [0, 2], [0, 3]])).toThrow("Tile is occupied");
+    board.placeShip("destroyer", [0, 1], "horizontal");
+    expect(() => board.placeShip("submarine", [0, 1], "horizontal")).toThrow();
   });
 
   test("detects a missed shot", () => {
-    board.placeShip("destroyer", [[5, 5], [5, 6]]);
+    board.placeShip("destroyer", [5, 5]);
     expect(board.receiveAttack([3, 2])).toEqual({ result: "miss"});
   });
 
   test("detects a ship hit", () => {
-    board.placeShip("cruiser", [[3, 7], [4, 7], [5, 7]]);
+    board.placeShip("cruiser", [3, 7]);
     board.receiveAttack([4, 7]);
     expect(board.receiveAttack([3, 7])).toEqual({ result: "hit", ship: "cruiser"});
   });
 
   test("detects a sunked ship", () => {
-    board.placeShip("submarine", [[7, 9], [8, 9], [9, 9]]);
+    board.placeShip("submarine", [7, 9]);
     board.receiveAttack([7, 9]);
     board.receiveAttack([8, 9]);
     expect(board.receiveAttack([9, 9])).toEqual({ result: "sunk", ship: "submarine"});
   });
 
   test("records received attacks", () => {
-    board.placeShip("destroyer", [[6, 7], [7, 7]]);
+    board.placeShip("destroyer", [6, 7]);
     board.receiveAttack([5, 7]);
     board.receiveAttack([6, 7]);
     expect(board.attacksReceived).toEqual([
@@ -45,13 +45,13 @@ describe("game board", () => {
   });
 
   test("detects an already attacked tile", () => {
-    board.placeShip("destroyer", [[6, 6], [6, 7]]);
+    board.placeShip("destroyer", [6, 6], "vertical");
     board.receiveAttack([6, 7]);
     expect(board.receiveAttack([6, 7])).toEqual({ result: "attacked" });
   });
 
   test("doesnt record a repeated attack", () => {
-    board.placeShip("destroyer", [[6, 6], [6, 7]]);
+    board.placeShip("destroyer", [6, 6], "vertical");
     board.receiveAttack([6, 6]);
     board.receiveAttack([6, 7]);
     board.receiveAttack([6, 7]);
@@ -63,41 +63,82 @@ describe("game board", () => {
 
   test("detects all ships are sunk", () => {
     const ships = {
-      carrier:    [[2, 7], [3, 7], [4, 7], [5, 7], [6, 7]],
-      battleship: [[9, 1], [9, 2], [9, 3], [9, 4]],
-      cruiser:    [[0, 5], [0, 6], [0, 7]],
-      submarine:  [[4, 2], [5, 2], [6, 2]],
-      destroyer:  [[0, 9], [1, 9]],
+      carrier:    { coordinates: [2, 7], orientation: "horizontal"},
+      battleship: { coordinates: [9, 1], orientation: "vertical"},
+      cruiser:    { coordinates: [0, 5], orientation: "vertical"},
+      submarine:  { coordinates: [4, 2], orientation: "horizontal"},
+      destroyer:  { coordinates: [0, 9], orientation: "horizontal"},
     };
     
-    for(const [ship, coordinates]  of Object.entries(ships)) {
-      board.placeShip(ship, coordinates);
+    for(const [ship, { coordinates, orientation }]  of Object.entries(ships)) {
+      board.placeShip(ship, coordinates, orientation);
     }
 
-    for(const coordinatesList of Object.values(ships)) {
-      for(const coordinates of coordinatesList) {
-        board.receiveAttack(coordinates);        
+    for(const { coordinates } of Object.values(board.ships)) {
+      for(const cell of coordinates) {
+        board.receiveAttack(cell);        
       }
     }
     expect(board.allShipSunk()).toBe(true);
   });
 
-    test("detects if some ships are afloat", () => {
+  test("detects if some ships are afloat", () => {
     const ships = {
-      carrier:    [[2, 7], [3, 7], [4, 7], [5, 7], [6, 7]],
-      battleship: [[9, 1], [9, 2], [9, 3], [9, 4]],
-      cruiser:    [[0, 5], [0, 6], [0, 7]],
-      submarine:  [[4, 2], [5, 2], [6, 2]],
-      destroyer:  [[0, 9], [1, 9]],
+      carrier:    { coordinates: [2, 7], orientation: "horizontal"},
+      battleship: { coordinates: [9, 1], orientation: "vertical"},
+      cruiser:    { coordinates: [0, 5], orientation: "vertical"},
+      submarine:  { coordinates: [4, 2], orientation: "horizontal"},
+      destroyer:  { coordinates: [0, 9], orientation: "horizontal"},
     };
     
-    for(const [ship, coordinates]  of Object.entries(ships)) {
-      board.placeShip(ship, coordinates);
+    for(const [ship, { coordinates, orientation }]  of Object.entries(ships)) {
+      board.placeShip(ship, coordinates, orientation);
     }
 
     board.receiveAttack([0, 9]);
     board.receiveAttack([1, 9]); 
 
     expect(board.allShipSunk()).toBe(false);
+  });
+
+  test("allows re-placing a ship over its own previous tiles", () => {
+    board.placeShip("carrier", [2, 7], "horizontal");
+    board.placeShip("carrier", [3, 7], "horizontal");
+
+    expect(board.ships.carrier.coordinates).toEqual([
+      [3, 7], [4, 7], [5, 7], [6, 7], [7, 7],
+    ]);
+  });
+
+  test("keeps the old position when a re-placement is invalid", () => {
+    board.placeShip("carrier", [2, 7], "horizontal");
+
+    expect(() => board.placeShip("carrier", [8, 7], "horizontal")).toThrow();
+    expect(board.ships.carrier.coordinates).toEqual([
+      [2, 7], [3, 7], [4, 7], [5, 7], [6, 7],
+    ]);
+  });
+
+  test("accepts orientation regardless of casing", () => {
+    board.placeShip("destroyer", [2, 3], "Horizontal");
+    expect(board.ships.destroyer.coordinates).toEqual([[2, 3], [3, 3]]);
+  });
+
+  test("rejects an invalid orientation without crashing", () => {
+    expect(board.isValidCoordinates("destroyer", [2, 3], "diagonal")).toBe(false);
+  });
+
+  test("returns unplaced ships", () => {
+    const ships = {
+      battleship: { startCoordinates: [9, 1], orientation: "vertical"},
+      cruiser:    { startCoordinates: [0, 5], orientation: "vertical"},
+      submarine:  { startCoordinates: [5,6], orientation: "horizontal"},
+    };
+    
+    for(const [ship, { startCoordinates, orientation }]  of Object.entries(ships)) {
+      board.placeShip(ship, startCoordinates, orientation);
+    }
+
+    expect(board.getUnplacedShips()).toEqual(["carrier", "destroyer"]);
   });
 })

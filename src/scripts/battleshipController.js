@@ -15,20 +15,20 @@ function startGame() {
 
   // predetermined ship placements
   const ships = {
-    carrier:    [[2, 7], [3, 7], [4, 7], [5, 7], [6, 7]],
-    battleship: [[9, 1], [9, 2], [9, 3], [9, 4]],
-    cruiser:    [[0, 5], [0, 6], [0, 7]],
-    submarine:  [[4, 2], [5, 2], [6, 2]],
-    destroyer:  [[0, 9], [1, 9]],
+    carrier:    { startCoordinates: [5, 4], orientation: "vertical" },
+    battleship: { startCoordinates: [9, 1], orientation: "vertical" },
+    cruiser:    { startCoordinates: [0, 5], orientation: "vertical" },
+    submarine:  { startCoordinates: [4, 2], orientation: "horizontal" },
+    destroyer:  { startCoordinates: [0, 0], orientation: "vertical" },
   }
 
   // use predetermined ship placements
-  for(const [ship, coordinates] of Object.entries(ships)) {
-    player1.board.placeShip(ship, coordinates);
-    player2.board.placeShip(ship, coordinates);
+  for(const [ship, { startCoordinates, orientation }] of Object.entries(ships)) {
+    player1.board.placeShip(ship, startCoordinates, orientation);
+    player2.board.placeShip(ship, startCoordinates, orientation);
   }
 
-  UI.renderBoardShips(UI.player1Board, Object.values(ships));
+  UI.renderBoardShips(UI.player1Board, player1.board.getShipsCoordinates());
   player1.startTurn();
 }
 

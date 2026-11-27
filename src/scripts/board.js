@@ -1,7 +1,7 @@
 import { Ship } from "./ship.js"
 
 export class GameBoard {
-  constructor() {
+  constructor(size = 10) {
     this.ships = {
       carrier: { ship: new Ship(5), coordinates: []},
       battleship: { ship: new Ship(4), coordinates: []},
@@ -9,19 +9,90 @@ export class GameBoard {
       submarine: { ship: new Ship(3), coordinates: []},
       destroyer: { ship: new Ship(2), coordinates: []}
     }
+    this.size = size;
     this.attacksReceived = [];
   }
 
-  placeShip(shipType, coordinates) {
-    if(this.ships[shipType] === undefined) throw Error("This ship does not exist");
-    if(this.isOccupied(coordinates)) throw Error("Tile is occupied");
-
-    this.ships[shipType].coordinates = coordinates;
+  getUnplacedShips() {
+    const unplacedShips = [];
+    for(const [key, { coordinates }] of Object.entries(this.ships)) {
+      if(coordinates.length === 0) unplacedShips.push(key);
+    }
+    return unplacedShips;
   }
 
-  isOccupied(passedCoordinates) {
-    // loops coordinates from gameboard ships
+  getShipsCoordinates() {
+    const shipsCoordinates = [];
     for(const { coordinates } of Object.values(this.ships)) {
+      shipsCoordinates.push(coordinates);
+    }
+    return shipsCoordinates;
+  }
+
+  placeShip(shipType, startCoordinates, orientation = "horizontal") {
+    const coordinates = this.getValidCoordinates(shipType, startCoordinates, orientation);
+    if (coordinates === null) throw Error("Invalid placement");
+
+    this.ships[shipType].coordinates = coordinates;
+    return coordinates;
+  }
+
+  isValidCoordinates(shipType, startCoordinates, orientation = "horizontal") {
+    return this.getValidCoordinates(shipType, startCoordinates, orientation) !== null;
+  }
+
+  //return valid coordinates, null otherwise
+  getValidCoordinates(shipType, startCoordinates, orientation = "horizontal") {
+    if(this.ships[shipType] === undefined) return null;
+    if(startCoordinates.length !== 2 || startCoordinates.some((e) => !Number.isInteger(e))) return null;
+    if(typeof orientation !== "string") return null;
+
+    const direction = orientation.toLowerCase();
+    if (direction !== "horizontal" && direction !== "vertical") return null;
+    
+    const { ship } = this.ships[shipType];
+    const coordinates = this.buildShipCoordinates(startCoordinates, direction, ship.length);
+
+    if(!this.onBoard(coordinates)) return null;
+    if(this.isOccupied(coordinates, shipType)) return null;
+
+    return coordinates;
+  }
+
+  buildShipCoordinates(startCoordinates, orientation, shipLength) {
+    let axis;
+    switch (orientation) {
+      case "horizontal":
+        axis = 0;
+        break;
+      case "vertical":
+        axis = 1;
+        break;
+      default:
+        throw Error("Invalid orientation");
+    }
+
+    const coordinates = []
+    for(let i = 0; i < shipLength; i++) {
+      const cell = [startCoordinates[0], startCoordinates[1]];
+      cell[axis] += i;
+      coordinates.push(cell);
+    }
+    return coordinates;
+  }
+  
+  onBoard(coordinates) {
+    for(const cell of coordinates) {
+      if(cell.some((e) => e < 0 || e >= this.size)) return false;
+    }
+    return true;
+  }
+  
+  isOccupied(passedCoordinates, ignoreShip = null) {
+    // loops coordinates from gameboard ships
+    for(const [key, { coordinates }] of Object.entries(this.ships)) {
+      // does not guard coordinates from the ship itself
+      if(key === ignoreShip) continue;
       //loops coordinates from passed values  
       for(const newCoordinates of passedCoordinates) {
         if(coordinates.some((e) => this.equalArray(e, newCoordinates))) return true;
