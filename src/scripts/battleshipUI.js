@@ -8,6 +8,7 @@ export const sections = document.querySelectorAll("[data-screen]");
 export const playComputerBtn = document.querySelector(".play-computer");
 export const setupStartBtn = document.querySelector(".setup-start");
 export const setupBoard = document.querySelector(".board-container-setup");
+export const unplacedShips = document.querySelector(".ships-container");
 
 export function renderBoardCell(container, cells = 10) {
   container.replaceChildren();
@@ -22,11 +23,45 @@ export function renderBoardCell(container, cells = 10) {
   }
 }
 
-export function renderBoardShips(container, shipsCoordinates) {
-  for(const ship of shipsCoordinates) {
-    for(const [x, y] of ship) {
+export function renderUnplacedShips(container, shipList) {
+  container.replaceChildren();
+  for(const ship of shipList) {
+    const unplacedShip = document.createElement("div");
+    unplacedShip.classList.add("unplaced-ship");
+    unplacedShip.dataset.shipType = ship;
+    unplacedShip.draggable = true;
+    container.appendChild(unplacedShip);
+  }
+}
+
+export function highlightShipPlacement(container, coordinates) {
+  for(const [x, y] of coordinates) {
+    const colorCell = container.querySelector(`[data-x="${x}"][data-y="${y}"]`);
+    colorCell.classList.add("ship-placement");
+  }
+}
+
+export function clearShipPlacement(container) {
+  const previewCells = container.querySelectorAll(".ship-placement");
+  for(const cell of previewCells) {
+    cell.classList.remove("ship-placement");
+  } 
+}
+
+export function renderBoardShips(container, shipPlacements) {
+  // remove stale ships
+  container.querySelectorAll(".cell").forEach((e) => {
+    e.classList.remove("ship");
+    e.removeAttribute("draggable");
+    delete e.dataset.shipType;
+  })
+
+  for(const [shipType, coordinates] of Object.entries(shipPlacements)) {
+    for(const [x ,y] of coordinates) {
       const cell = container.querySelector(`[data-x="${x}"][data-y="${y}"]`);
       cell.classList.add("ship");
+      cell.draggable = true;
+      cell.dataset.shipType = shipType;
     }
   }
 }

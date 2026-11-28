@@ -3,15 +3,29 @@ import * as UI from "./battleshipUI.js";
 
 let player1;
 let player2;
+let activePlayer = null;
+let unplacedShip = { 
+  ship: null,
+  orientation: "horizontal"
+}
+
+function playComputer() {
+  player1 = new Player.RealPlayer();
+  player2 = new Player.ComputerPlayer();
+  activePlayer = player1;
+  UI.renderBoardCell(UI.setupBoard);
+  UI.showSection("setup");
+  setupGame(activePlayer);
+}
+
+function setupGame(activePlayer) {
+  UI.renderUnplacedShips(UI.unplacedShips, activePlayer.board.getUnplacedShips());
+}
 
 function startGame() {
   // render board cells for both player boards
   UI.renderBoardCell(UI.player1Board);
   UI.renderBoardCell(UI.player2Board);
-
-  // init players 
-  player1 = new Player.RealPlayer();
-  player2 = new Player.ComputerPlayer();
 
   // predetermined ship placements
   const ships = {
@@ -24,11 +38,11 @@ function startGame() {
 
   // use predetermined ship placements
   for(const [ship, { startCoordinates, orientation }] of Object.entries(ships)) {
-    player1.board.placeShip(ship, startCoordinates, orientation);
+    // player1.board.placeShip(ship, startCoordinates, orientation);
     player2.board.placeShip(ship, startCoordinates, orientation);
   }
 
-  UI.renderBoardShips(UI.player1Board, player1.board.getShipsCoordinates());
+  UI.renderBoardShips(UI.player1Board, activePlayer.board.getShipPlacements());
   player1.startTurn();
 }
 
@@ -49,7 +63,6 @@ function playerTurn(e, player1, player2) {
     return;
   }
 
-  console.log("P1 attack: ", player2.board.attacksReceived);
   player1.endTurn();
   player2.startTurn();
   computerTurn(player2, player1); 
@@ -62,7 +75,6 @@ function computerTurn(computerPlayer, player) {
   const { result } = computerPlayer.attack(player, [x, y]);
   
   UI.colorBoardCell(UI.player1Board, [x, y], result);
-  console.log("P2 attack:", player.board.attacksReceived);
 
   if(computerPlayer.wonAgainst(player)) {
     gameOver(computerPlayer, player, "Computer player");
@@ -83,7 +95,7 @@ function gameOver(player1, player2, winnerText) {
 
 function resetGame() {
   UI.closeGameEndUI();
-  startGame();
+  playComputer();
 }
 
 function quitGame() {
@@ -91,15 +103,45 @@ function quitGame() {
   UI.showSection("start");
 }
 
-function setupBoard() {
-  UI.renderBoardCell(UI.setupBoard);
-  UI.showSection("setup");
+function dragShip(e) {
+  unplacedShip.ship = e.target.dataset.shipType;
 }
+
+UI.setupBoard.addEventListener("dragover", (e) =>{
+  if(unplacedShip.ship === null) return;
+  if(!e.target.classList.contains("cell")) return;
+  e.preventDefault();
+  const x = Number(e.target.dataset.x);
+  const y = Number(e.target.dataset.y);
+  
+  UI.clearShipPlacement(UI.setupBoard);
+  const shipCoordinates = activePlayer.board.getValidCoordinates(unplacedShip.ship, [x, y], unplacedShip.orientation);
+  if(shipCoordinates === null) return;
+  UI.highlightShipPlacement(UI.setupBoard, shipCoordinates);
+});
+
+UI.setupBoard.addEventListener("drop", (e) => {
+  e.preventDefault();
+  const x = Number(e.target.dataset.x);
+  const y = Number(e.target.dataset.y);
+  if(!activePlayer.board.isValidCoordinates(unplacedShip.ship, [x, y], unplacedShip.orientation)) return;
+
+  activePlayer.board.placeShip(unplacedShip.ship, [x, y], unplacedShip.orientation);
+  UI.clearShipPlacement(UI.setupBoard);
+  UI.renderUnplacedShips(UI.unplacedShips, activePlayer.board.getUnplacedShips());
+  UI.renderBoardShips(UI.setupBoard, activePlayer.board.getShipPlacements());
+});
+
+UI.setupBoard.addEventListener("dragstart", (e) => { dragShip(e) });
+UI.setupBoard.addEventListener("dragend", () => { unplacedShip.ship = null });
+UI.setupBoard.addEventListener("dragleave", ()=> { UI.clearShipPlacement(UI.setupBoard) });
+UI.unplacedShips.addEventListener("dragstart", (e) => { dragShip(e) });
+UI.unplacedShips.addEventListener("dragend", () => { unplacedShip.ship = null });
 
 UI.player2Board.addEventListener("click", (e) => { playerTurn(e, player1, player2) });
 UI.restartGame.addEventListener("click", () => { resetGame() });
 UI.quitGame.addEventListener("click", () => { quitGame() });
-UI.playComputerBtn.addEventListener("click", () => { setupBoard() });
+UI.playComputerBtn.addEventListener("click", () => { playComputer() });
 UI.setupStartBtn.addEventListener("click", () => { 
   UI.showSection("game");
   startGame();

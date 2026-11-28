@@ -21,14 +21,6 @@ export class GameBoard {
     return unplacedShips;
   }
 
-  getShipsCoordinates() {
-    const shipsCoordinates = [];
-    for(const { coordinates } of Object.values(this.ships)) {
-      shipsCoordinates.push(coordinates);
-    }
-    return shipsCoordinates;
-  }
-
   getShipPlacements() {
     return Object.fromEntries(
       Object.entries(this.ships).map(([shipType, { coordinates }]) => [shipType, structuredClone(coordinates)])
