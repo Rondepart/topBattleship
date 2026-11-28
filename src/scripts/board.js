@@ -29,6 +29,12 @@ export class GameBoard {
     return shipsCoordinates;
   }
 
+  getShipPlacements() {
+    return Object.fromEntries(
+      Object.entries(this.ships).map(([shipType, { coordinates }]) => [shipType, structuredClone(coordinates)])
+    );
+  }
+
   placeShip(shipType, startCoordinates, orientation = "horizontal") {
     const coordinates = this.getValidCoordinates(shipType, startCoordinates, orientation);
     if (coordinates === null) throw Error("Invalid placement");

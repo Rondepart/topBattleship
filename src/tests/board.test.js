@@ -127,7 +127,17 @@ describe("game board", () => {
   test("rejects an invalid orientation without crashing", () => {
     expect(board.isValidCoordinates("destroyer", [2, 3], "diagonal")).toBe(false);
   });
+  
+  test("returns coordinates under the name of a placed ship", () => {
+    const board = new GameBoard();
+    board.placeShip("destroyer", [0, 0], "vertical");
 
+    const placements = board.getShipPlacements();
+
+    expect(placements.destroyer).toEqual([[0, 0], [0, 1]]);
+    expect(placements.carrier).toEqual([]);
+  });
+  
   test("returns unplaced ships", () => {
     const ships = {
       battleship: { startCoordinates: [9, 1], orientation: "vertical"},
