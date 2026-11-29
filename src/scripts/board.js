@@ -35,6 +35,25 @@ export class GameBoard {
     return coordinates;
   }
 
+  placeShipsRandomly() {
+    this.clearShipCoordinates();
+    for(const shipKey of Object.keys(this.ships)) {
+      const orientation = Math.floor(Math.random() * 2) === 0 ? "horizontal" : "vertical";
+      let shipCoordinates = null;
+
+      while(shipCoordinates === null) {
+        const startCoordinates = [];
+        const x = Math.floor(Math.random() * this.size);
+        const y = Math.floor(Math.random() * this.size);
+        startCoordinates.push(x);
+        startCoordinates.push(y)
+        shipCoordinates = this.getValidCoordinates(shipKey, startCoordinates, orientation);
+      }
+
+      this.placeShip(shipKey, shipCoordinates[0], orientation);
+    }
+  }
+
   isValidCoordinates(shipType, startCoordinates, orientation = "horizontal") {
     return this.getValidCoordinates(shipType, startCoordinates, orientation) !== null;
   }
@@ -79,6 +98,12 @@ export class GameBoard {
     return coordinates;
   }
   
+  clearShipCoordinates() {
+    for(const ship of Object.values(this.ships)) {
+      ship.coordinates = [];
+    }
+  }
+
   onBoard(coordinates) {
     for(const cell of coordinates) {
       if(cell.some((e) => e < 0 || e >= this.size)) return false;

@@ -10,21 +10,8 @@ export function startGame(p1 , p2) {
   UI.renderBoardCell(UI.player1Board);
   UI.renderBoardCell(UI.player2Board);
 
-  // predetermined ship placements
-  const ships = {
-    carrier:    { startCoordinates: [5, 4], orientation: "vertical" },
-    battleship: { startCoordinates: [9, 1], orientation: "vertical" },
-    cruiser:    { startCoordinates: [0, 5], orientation: "vertical" },
-    submarine:  { startCoordinates: [4, 2], orientation: "horizontal" },
-    destroyer:  { startCoordinates: [0, 0], orientation: "vertical" },
-  }
-
-  // use predetermined ship placements
-  for(const [ship, { startCoordinates, orientation }] of Object.entries(ships)) {
-    // player1.board.placeShip(ship, startCoordinates, orientation);
-    player2.board.placeShip(ship, startCoordinates, orientation);
-  }
-
+  player2.board.placeShipsRandomly();
+  
   UI.renderBoardShips(UI.player1Board, player1.board.getShipPlacements());
   UI.showSection("game");
   player1.startTurn();
