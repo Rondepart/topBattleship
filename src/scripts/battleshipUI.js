@@ -9,6 +9,9 @@ export const playComputerBtn = document.querySelector(".play-computer");
 export const setupStartBtn = document.querySelector(".setup-start");
 export const setupBoard = document.querySelector(".board-container-setup");
 export const unplacedShips = document.querySelector(".ships-container");
+export const setupOrientationBtn = document.querySelector(".setup-orientation-button");
+export const setupRandomizeBtn = document.querySelector(".setup-randomize-button");
+export const setupClearBoardBtn = document.querySelector(".setup-clear-button");
 
 export function renderBoardCell(container, cells = 10) {
   container.replaceChildren();

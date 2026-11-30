@@ -9,7 +9,7 @@ let dragState = {
 export function showSetupScreen(player) {
   activePlayer = player;
   renderSetup();
-  renderUnplacedShips();
+  renderSetupShips();
 }
 
 function renderSetup() {
@@ -17,12 +17,16 @@ function renderSetup() {
   UI.showSection("setup");
 }
 
-function renderUnplacedShips() {
+function renderSetupShips() {
   UI.renderUnplacedShips(UI.unplacedShips, activePlayer.board.getUnplacedShips());
+  UI.renderBoardShips(UI.setupBoard, getShipPlacements());
 }
 
 // listeners
 export function initSetupListeners() {
+  UI.setupOrientationBtn.addEventListener("click", changeOrientation);
+  UI.setupRandomizeBtn.addEventListener("click", placeShipsRandomly);
+  UI.setupClearBoardBtn.addEventListener("click", clearSetupBoard);
   UI.setupBoard.addEventListener("dragover", (e) =>{ handleDragOver(e) });
   UI.setupBoard.addEventListener("drop", (e) => { handleDrop(e) });
   UI.setupBoard.addEventListener("dragstart", (e) => { dragShip(e) });
@@ -32,12 +36,24 @@ export function initSetupListeners() {
   UI.unplacedShips.addEventListener("dragend", clearDraggedShip);
 }
 
-function dragShip(e) {
-  dragState.ship = e.target.dataset.shipType;
+function getShipPlacements() {
+  return activePlayer.board.getShipPlacements();
 }
 
-function clearDraggedShip() {
-  dragState.ship = null;
+function changeOrientation() {
+  dragState.orientation = dragState.orientation === "horizontal" ? "vertical" : "horizontal";
+  const orientationText = dragState.orientation.charAt(0).toUpperCase() + dragState.orientation.slice(1); 
+  UI.setupOrientationBtn.textContent = `Orientation: ${orientationText}`;
+}
+
+function placeShipsRandomly() {
+  activePlayer.board.placeShipsRandomly();
+  renderSetupShips();
+}
+
+function clearSetupBoard() {
+  activePlayer.board.clearShipCoordinates();
+  renderSetupShips();
 }
 
 function clearPreview() {
@@ -71,6 +87,13 @@ function handleDrop(e) {
 
   activePlayer.board.placeShip(ship, start, orientation);
   clearPreview();
-  renderUnplacedShips();
-  UI.renderBoardShips(UI.setupBoard, activePlayer.board.getShipPlacements());
+  renderSetupShips();
+}
+
+function dragShip(e) {
+  dragState.ship = e.target.dataset.shipType;
+}
+
+function clearDraggedShip() {
+  dragState.ship = null;
 }
