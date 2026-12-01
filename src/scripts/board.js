@@ -15,8 +15,8 @@ export class GameBoard {
 
   getUnplacedShips() {
     const unplacedShips = [];
-    for(const [key, { coordinates }] of Object.entries(this.ships)) {
-      if(coordinates.length === 0) unplacedShips.push(key);
+    for(const [shipType, { ship, coordinates }] of Object.entries(this.ships)) {
+      if(coordinates.length === 0) unplacedShips.push({ shipType, shipLength: ship.length });
     }
     return unplacedShips;
   }

@@ -149,6 +149,15 @@ describe("game board", () => {
       board.placeShip(ship, startCoordinates, orientation);
     }
 
-    expect(board.getUnplacedShips()).toEqual(["carrier", "destroyer"]);
+    expect(board.getUnplacedShips()).toEqual([
+      {
+       shipType: "carrier", 
+       shipLength: 5 
+      }, 
+      { 
+        shipType: "destroyer", 
+        shipLength: 2
+      }
+    ]);
   });
 })
