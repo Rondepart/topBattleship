@@ -26,14 +26,28 @@ export function renderBoardCell(container, cells = 10) {
   }
 }
 
+export function capitalize(str) {
+  return str.charAt(0).toUpperCase() + str.slice(1)
+}
+
 export function renderUnplacedShips(container, shipList) {
   container.replaceChildren();
-  for(const ship of shipList) {
+  for(const { shipType, shipLength } of shipList) {
+    const unplacedShipWrapper = document.createElement("div");
+    const unplacedShipText = document.createElement("span");
     const unplacedShip = document.createElement("div");
-    unplacedShip.classList.add("unplaced-ship");
-    unplacedShip.dataset.shipType = ship;
+
+    unplacedShipWrapper.classList.add("unplaced-ship-wrapper");
+    unplacedShipText.classList.add("unplaced-ship-text");
+    unplacedShip.classList.add("unplaced-ship", `${shipType}`);
+
+    unplacedShipText.textContent = `${capitalize(shipType)} (${shipLength})`;
+    unplacedShip.dataset.shipType = shipType;
     unplacedShip.draggable = true;
-    container.appendChild(unplacedShip);
+
+    unplacedShipWrapper.appendChild(unplacedShipText);
+    unplacedShipWrapper.appendChild(unplacedShip);
+    container.appendChild(unplacedShipWrapper);
   }
 }
 

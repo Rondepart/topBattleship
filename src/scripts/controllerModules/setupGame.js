@@ -42,8 +42,7 @@ function getShipPlacements() {
 
 function changeOrientation() {
   dragState.orientation = dragState.orientation === "horizontal" ? "vertical" : "horizontal";
-  const orientationText = dragState.orientation.charAt(0).toUpperCase() + dragState.orientation.slice(1); 
-  UI.setupOrientationBtn.textContent = `Orientation: ${orientationText}`;
+  UI.setupOrientationBtn.textContent = `Orientation: ${UI.capitalize(dragState.orientation)}`;
 }
 
 function placeShipsRandomly() {
