@@ -58,22 +58,38 @@ export class GameBoard {
     return this.getValidCoordinates(shipType, startCoordinates, orientation) !== null;
   }
 
-  //return valid coordinates, null otherwise
-  getValidCoordinates(shipType, startCoordinates, orientation = "horizontal") {
-    if(this.ships[shipType] === undefined) return null;
-    if(startCoordinates.length !== 2 || startCoordinates.some((e) => !Number.isInteger(e))) return null;
-    if(typeof orientation !== "string") return null;
+  //validates input return orientation if input is good, null otherwise
+  parsePlacementInput(shipType, startCoordinates, orientation) {
+    if (this.ships[shipType] === undefined) return null;
+    if (startCoordinates.length !== 2 || startCoordinates.some((e) => !Number.isInteger(e))) return null;
+    if (typeof orientation !== "string") return null;
 
     const direction = orientation.toLowerCase();
     if (direction !== "horizontal" && direction !== "vertical") return null;
-    
+
+    return direction;
+  }
+
+  //return null if input is bad, { status, coordinates } otherwise
+  getPlacementPreview(shipType, startCoordinates, orientation = "horizontal") {
+    const direction = this.parsePlacementInput(shipType, startCoordinates, orientation);
+    if(direction === null) return null;
+
     const { ship } = this.ships[shipType];
     const coordinates = this.buildShipCoordinates(startCoordinates, direction, ship.length);
+    const valid = !this.isOccupied(coordinates, shipType) && this.onBoard(coordinates);
+    
+    const visibleCoordinates = coordinates.filter((cell) => { return this.onBoard([cell]) });
+    
+    return { status: valid ? "valid" : "invalid", coordinates: visibleCoordinates};
+  }
 
-    if(!this.onBoard(coordinates)) return null;
-    if(this.isOccupied(coordinates, shipType)) return null;
+  //return valid coordinates, null otherwise
+  getValidCoordinates(shipType, startCoordinates, orientation = "horizontal") {
+    const preview = this.getPlacementPreview(shipType, startCoordinates, orientation);
+    if(preview === null || preview.status === "invalid") return null; 
 
-    return coordinates;
+    return preview.coordinates;
   }
 
   buildShipCoordinates(startCoordinates, orientation, shipLength) {
@@ -113,9 +129,9 @@ export class GameBoard {
   
   isOccupied(passedCoordinates, ignoreShip = null) {
     // loops coordinates from gameboard ships
-    for(const [key, { coordinates }] of Object.entries(this.ships)) {
+    for(const [shipType, { coordinates }] of Object.entries(this.ships)) {
       // does not guard coordinates from the ship itself
-      if(key === ignoreShip) continue;
+      if(shipType === ignoreShip) continue;
       //loops coordinates from passed values  
       for(const newCoordinates of passedCoordinates) {
         if(coordinates.some((e) => this.equalArray(e, newCoordinates))) return true;

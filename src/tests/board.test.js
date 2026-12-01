@@ -16,6 +16,20 @@ describe("game board", () => {
     expect(() => board.placeShip("submarine", [0, 1], "horizontal")).toThrow();
   });
 
+  test("returns all cells and valid status for a placement on an empty board", () => {
+    expect(board.getPlacementPreview("destroyer", [0, 0], "horizontal")).toEqual({
+      status: "valid",
+      coordinates: [[0, 0], [1, 0]],
+    });
+  });
+
+  test("returns null for malformed input", () => {
+    expect(board.getPlacementPreview("raft", [0, 0], "horizontal")).toBeNull();
+    expect(board.getPlacementPreview("carrier", [0], "horizontal")).toBeNull();
+    expect(board.getPlacementPreview("carrier", [0, 0], "diagonal")).toBeNull();
+    expect(board.getPlacementPreview("carrier", [0, 0], 5)).toBeNull();
+  });
+
   test("detects a missed shot", () => {
     board.placeShip("destroyer", [5, 5]);
     expect(board.receiveAttack([3, 2])).toEqual({ result: "miss"});
