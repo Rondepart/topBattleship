@@ -18,8 +18,10 @@ function renderSetup() {
 }
 
 function renderSetupShips() {
-  UI.renderUnplacedShips(UI.unplacedShips, activePlayer.board.getUnplacedShips());
+  const unplacedShips = activePlayer.board.getUnplacedShips();
+  UI.renderUnplacedShips(UI.unplacedShips, unplacedShips);
   UI.renderBoardShips(UI.setupBoard, getShipPlacements());
+  UI.setupStartBtn.disabled = unplacedShips.length > 0;
 }
 
 // listeners
@@ -69,23 +71,24 @@ function handleDragOver(e) {
   e.preventDefault();
 
   clearPreview();
-  const coordinates = activePlayer.board.getValidCoordinates(
+  const preview = activePlayer.board.getPlacementPreview(
     dragState.ship,
     getCellCoordinates(e),
     dragState.orientation
   );
-  if (coordinates === null) return;
-  UI.highlightShipPlacement(UI.setupBoard, coordinates);
+  
+  if (preview === null) return;
+  UI.highlightShipPlacement(UI.setupBoard, preview.coordinates, preview.status);
 }
 
 function handleDrop(e) {
   e.preventDefault();
   const start = getCellCoordinates(e);
   const { ship, orientation } = dragState;
+  clearPreview();
   if (!activePlayer.board.isValidCoordinates(ship, start, orientation)) return;
 
   activePlayer.board.placeShip(ship, start, orientation);
-  clearPreview();
   renderSetupShips();
 }
 

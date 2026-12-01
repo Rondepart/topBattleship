@@ -60,3 +60,7 @@
 .ship-placement {
   background-color: rgb(143, 141, 141);
 }
+
+.invalid-ship-placement {
+  background-color: rgb(184, 29, 29);
+}

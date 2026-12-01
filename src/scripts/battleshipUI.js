@@ -51,18 +51,20 @@ export function renderUnplacedShips(container, shipList) {
   }
 }
 
-export function highlightShipPlacement(container, coordinates) {
+export function highlightShipPlacement(container, coordinates, status) {
+  const placementType = status === "valid" ? "ship-placement" : "invalid-ship-placement";
   for(const [x, y] of coordinates) {
     const colorCell = container.querySelector(`[data-x="${x}"][data-y="${y}"]`);
-    colorCell.classList.add("ship-placement");
+  
+    colorCell.classList.add(placementType);
   }
 }
 
 export function clearShipPlacement(container) {
-  const previewCells = container.querySelectorAll(".ship-placement");
+  const previewCells = container.querySelectorAll(".ship-placement, .invalid-ship-placement");
   for(const cell of previewCells) {
-    cell.classList.remove("ship-placement");
-  } 
+    cell.classList.remove("ship-placement", "invalid-ship-placement");
+  }
 }
 
 export function renderBoardShips(container, shipPlacements) {
