@@ -153,20 +153,20 @@ export class GameBoard {
   }
 
   receiveAttack(atkCoordinates) {
-    if(this.isAlreadyAttacked(atkCoordinates)) return { result: "attacked" };
-    if(!this.isOccupied([atkCoordinates])) {
-      this.attacksReceived.push({ coordinates: atkCoordinates, result: "miss" });
-      return { result: "miss" }
-    }
-    
+    if(this.isAlreadyAttacked(atkCoordinates)) return { result: "attacked", ship: null };
     const shipType = this.getShipAt(atkCoordinates);
-    const { ship } = this.ships[shipType];
+    let result = "miss";
 
-    ship.hit();
-    this.attacksReceived.push({ coordinates: atkCoordinates, result: "hit" });
+    if(shipType !== null) {
+      const { ship } = this.ships[shipType];
+      ship.hit();
+      result = ship.isSunk() ? "sunk" : "hit";
+      this.attacksReceived.push({ coordinates: atkCoordinates, result });
+      return { result, ship: shipType };
+    }
 
-    if(ship.isSunk()) return { result: "sunk", ship: shipType };
-    return { result: "hit", ship: shipType };
+    this.attacksReceived.push({ coordinates: atkCoordinates, result: "miss" });
+    return { result, ship: shipType };
   }
 
   getShipAt(passedCoordinates) {
