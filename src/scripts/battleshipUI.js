@@ -86,9 +86,10 @@ export function renderBoardShips(container, shipPlacements) {
 }
 
 export function colorBoardCell(container, coordinates, result) {
-  const [x, y] = coordinates;
-  const cell = container.querySelector(`[data-x="${x}"][data-y="${y}"]`);
-  cell.classList.add(result);
+  for(const [x, y] of coordinates) {
+      const cell = container.querySelector(`[data-x="${x}"][data-y="${y}"]`);
+      cell.classList.add(result);
+  }
 }
 
 export function showGameEndUI() {
