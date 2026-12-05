@@ -1,76 +1,103 @@
 import * as UI from "../battleshipUI.js"
 
-let player1 = null;
-let player2 = null;
+const turnDelay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+let currentPlayer = null;
+let inactivePlayer = null;
+let isResolvingTurn = false;
+let gameToken = 0;
 
 export function startGame(p1 , p2) {
-  player1 = p1;
-  player2 = p2;
-  // render board cells for both player boards
-  UI.renderBoardCell(UI.player1Board);
-  UI.renderBoardCell(UI.player2Board);
+  currentPlayer = p1;
+  inactivePlayer = p2;
+  resetGameStatus();
+  UI.renderBoardCell(UI.gameBoard);
 
-  player2.board.placeShipsRandomly();
-  
-  UI.renderBoardShips(UI.player1Board, player1.board.getShipPlacements());
+  // player 1 takes first turn
+  UI.showGameBannerText(currentPlayer.name);
+  UI.renderGameBoard(UI.gameBoard, inactivePlayer.board);
   UI.showSection("game");
-  player1.startTurn();
+  currentPlayer.startTurn();
 }
 
-function getCellsToColor(player, ship, coordinates, result) {
-  const fleet = player.board.getShipPlacements();
-  return result === "sunk" ? fleet[ship] : [coordinates];
+function showTargetBoard(showShips = false) {
+  UI.showGameBannerText(currentPlayer.name);
+  UI.renderGameBoard(UI.gameBoard, inactivePlayer.board, showShips);
 }
 
-function computerTurn(player, computerPlayer) {
-  if(!computerPlayer.turn) return;
+function gameOver() { 
+  UI.showGameEndUI(currentPlayer.name);
+  currentPlayer.endTurn();
+  inactivePlayer.endTurn();
+}
+
+export function resetGameStatus() {
+  gameToken++;
+  isResolvingTurn = false;
+}
+
+// Delay to show player board BEFORE its attacked
+async function computerTurn() {
+  const token = gameToken;
+  await turnDelay(550);
+  if(token !== gameToken) return;
   
-  const [x, y] = computerPlayer.generateAttack(player);
-  const { result, ship } = computerPlayer.attack(player, [x, y]);
+  const [x, y] = currentPlayer.generateAttack(inactivePlayer);
+  takeTurn([x, y]);
+}
 
-  const colorCell = getCellsToColor(player, ship, [x, y], result);
-  UI.colorBoardCell(UI.player1Board, colorCell, result);
-  if(computerPlayer.wonAgainst(player)) {
-    gameOver("Computer player");
-    return;
+function takeTurn(target) {
+  const showShips = currentPlayer.isComputer();
+  const { result } = currentPlayer.attack(inactivePlayer, target);
+
+  if(result === "attacked") return;
+  isResolvingTurn = true;
+
+  // reload board to show updated attack
+  showTargetBoard(showShips);
+  
+  if(currentPlayer.wonAgainst(inactivePlayer)) {
+    gameOver();
+    return 
   }
+
+  switchTurn();
+}
+
+// Delay to show attacked cell
+async function switchTurn() {
+  const token = gameToken;
+  await turnDelay(150);
+  if(token !== gameToken) return; 
+  //swap turns
+  currentPlayer.endTurn();
+  inactivePlayer.startTurn();
   
-  computerPlayer.endTurn();
-  player.startTurn();
+  // swap player status
+  [currentPlayer, inactivePlayer] = [inactivePlayer, currentPlayer];
+
+  const isComputer = currentPlayer.isComputer();
+  showTargetBoard(isComputer);
+
+  // set resolving to true until real player takes turn
+  if(isComputer) {
+    computerTurn()
+  } else {
+    isResolvingTurn = false;
+  }
 }
 
-function gameOver(winnerText) { 
-  UI.showGameEndUI();
-  UI.gameEndText.textContent = `${winnerText} wins`;
-  player1.endTurn();
-  player2.endTurn();
-}
-
+// listeners
 export function initPlayListeners() {
-  UI.player2Board.addEventListener("click", (e) => { playerTurn(e) });
+  UI.gameBoard.addEventListener("click", (e) => { playerTurn(e) });
 }
 
 function playerTurn(e) {
   if(!e.target.classList.contains("cell")) return;
-  if(!player1.turn) return;
+  if(isResolvingTurn) return;
 
   // get clicked cooridinates of clicked cell
   const x = Number(e.target.dataset.x);
   const y = Number(e.target.dataset.y);
-  const target = [x, y];
-  const  { result, ship } = player1.attack(player2, target);
-  // attacking already attacked cell wont end turn
-  if(result === "attacked") return;
-
-  const colorCell = getCellsToColor(player2, ship, target, result);
-
-  UI.colorBoardCell(UI.player2Board, colorCell, result);
-  if(player1.wonAgainst(player2)) {
-    gameOver("Player 1");
-    return;
-  }
-
-  player1.endTurn();
-  player2.startTurn();
-  computerTurn(player1, player2); 
+  
+  takeTurn([x, y]);
 }

@@ -11,10 +11,12 @@
 
     </header>
     <main class="main-wrapper">
+      <button type="button" class="back-button" hidden>Cancel Game</button>
       <!-- Start screen -->
       <section class="start-screen" data-screen="start">
-        <h2 class="start-header">Choose your opponent</h2>
-        <button type="button" class="play-computer">vs Computer</button>
+        <h2 class="start-header">Choose Gamemode</h2>
+        <button type="button" class="play-single-player">Single-Player</button>
+        <button type="button" class="play-multiplayer-local">Multiplayer (Local)</button>
       </section>
       <!-- Setup screen -->
       <section class="setup-screen" data-screen="setup" hidden>
@@ -28,27 +30,38 @@
         <div class="ships-container">
 
         </div>
-        <button type="button" class="setup-start" disabled>Start Game</button>
+        <button type="button" class="setup-confirm" disabled>Finish Setup</button>
       </section>
       <!-- Game screen -->
       <section class="game-screen" data-screen="game" hidden>
+        <div class="game-banner">
+          <h2 class="game-banner-text"></h2>
+        </div>
         <div class="board-wrapper">
-          <div class="board-container board-container-player">
-              
-          </div>
-          <div class="board-container board-container-enemy">
+          <div class="board-container board-container-game">
             
           </div>
         </div>
       </section>
     </main>
   </div>
+  <!-- Go back confirmation Dialog -->
+  <dialog id="back-dialog" class="back-dialog" closedby="none">
+    <h2 class="back-dialog-header">Cancel game?</h2>
+    <button type="button" class="back-confirm-button">Confirm</button>
+    <button type="button" class="back-cancel-button">Cancel</button>
+  </dialog>
+  <!-- Pass Screen Dialog -->
+  <dialog id="pass-screen" class="pass-screen">
+    <h2 class="pass-screen-header"></h2>
+    <p class="pass-screen-body">Click anywhere to continue</p>
+  </dialog>
   <!-- Game Over Dialog -->
   <dialog id="game-end-ui" class="game-end-ui" closedby="none">
     <h2>Game Over</h2>
     <p class="game-end-body"></p>
-    <button type="button" class="restart-game">Restart Game</button>
-    <button type="button" class="quit-game">Quit</button>
+    <button type="button" class="restart-game-button">Restart Game</button>
+    <button type="button" class="quit-game-button">Quit</button>
   </dialog>
 </body>
 </html>

@@ -15,13 +15,14 @@ export function showSetupScreen(player) {
 function renderSetup() {
   UI.renderBoardCell(UI.setupBoard);
   UI.showSection("setup");
+  UI.showSetupBanner(activePlayer.name);
 }
 
 function renderSetupShips() {
   const unplacedShips = activePlayer.board.getUnplacedShips();
   UI.renderUnplacedShips(UI.unplacedShips, unplacedShips);
   UI.renderBoardShips(UI.setupBoard, getShipPlacements());
-  UI.setupStartBtn.disabled = unplacedShips.length > 0;
+  UI.setupConfirmBtn.disabled = unplacedShips.length > 0;
 }
 
 // listeners

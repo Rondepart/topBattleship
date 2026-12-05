@@ -1,9 +1,14 @@
 import { GameBoard  } from "./board.js";
 
 class Player {
-  constructor() {
+  constructor(name) {
     this.board = new GameBoard();
     this.turn = false;
+    this.name = name;
+  }
+
+  isComputer() {
+    return false;
   }
 
   attack(enemy, coordinates) {
@@ -24,9 +29,20 @@ class Player {
 }
 
 export class RealPlayer extends Player {
+  constructor(name = "Player") {
+    super(name);
+  }
 }
 
 export class ComputerPlayer extends Player {
+  constructor(name = "Computer") {
+    super(name);
+  }
+
+  isComputer() {
+    return true;
+  }
+  
   generateAttack(enemy) {
     let x = Math.floor(Math.random() * 10);
     let y= Math.floor(Math.random() * 10);

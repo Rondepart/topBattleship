@@ -187,6 +187,14 @@ export class GameBoard {
     return false;
   }
 
+  getSunkCoordinates() {
+    const sunkShips = [];
+    for(const { ship, coordinates } of Object.values(this.ships)) {
+      if(ship.isSunk()) sunkShips.push(...coordinates);
+    }
+    return sunkShips;
+  }
+
   allShipSunk() {
     for(const { ship } of Object.values(this.ships)) {
       if(!ship.isSunk()) return false;

@@ -152,6 +152,18 @@ describe("game board", () => {
     expect(placements.carrier).toEqual([]);
   });
   
+  test("returns an empty list when nothing is sunk", () => {
+    board.receiveAttack([0, 0]);
+    expect(board.getSunkCoordinates()).toEqual([]);
+  });
+
+  test("returns every cell of a sunk ship", () => {
+    board.placeShip("destroyer", [0, 0], "horizontal");
+    board.receiveAttack([0, 0]);
+    board.receiveAttack([1, 0]);
+    expect(board.getSunkCoordinates()).toEqual([[0, 0], [1, 0]]);
+  });
+
   test("returns unplaced ships", () => {
     const ships = {
       battleship: { startCoordinates: [9, 1], orientation: "vertical"},

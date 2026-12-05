@@ -1,17 +1,28 @@
-export const player1Board = document.querySelector(".board-container-player");
-export const player2Board = document.querySelector(".board-container-enemy");
-export const gameEndUI = document.querySelector(".game-end-ui");
-export const gameEndText = document.querySelector(".game-end-body");
-export const restartGame = document.querySelector(".restart-game");
-export const quitGame = document.querySelector(".quit-game");
+// navigation
+export const playSingleplayerBtn = document.querySelector(".play-single-player");
+export const playMultiplayerBtn = document.querySelector(".play-multiplayer-local");
 export const sections = document.querySelectorAll("[data-screen]");
-export const playComputerBtn = document.querySelector(".play-computer");
-export const setupStartBtn = document.querySelector(".setup-start");
-export const setupBoard = document.querySelector(".board-container-setup");
-export const unplacedShips = document.querySelector(".ships-container");
+export const restartGameBtn = document.querySelector(".restart-game-button");
+export const quitGameBtn = document.querySelector(".quit-game-button");
+export const backDialog = document.querySelector(".back-dialog")
+export const backBtn = document.querySelector(".back-button");
+export const backConfirmBtn = document.querySelector(".back-confirm-button");
+export const backCancelBtn = document.querySelector(".back-cancel-button");
+// setup
+export const setupHeader = document.querySelector(".setup-header");
+export const passScreenUI = document.querySelector(".pass-screen");
+export const passScreenHeader = document.querySelector(".pass-screen-header");
 export const setupOrientationBtn = document.querySelector(".setup-orientation-button");
 export const setupRandomizeBtn = document.querySelector(".setup-randomize-button");
 export const setupClearBoardBtn = document.querySelector(".setup-clear-button");
+export const setupBoard = document.querySelector(".board-container-setup");
+export const unplacedShips = document.querySelector(".ships-container");
+export const setupConfirmBtn = document.querySelector(".setup-confirm");
+// game
+export const gameBannerText = document.querySelector(".game-banner-text");
+export const gameBoard = document.querySelector(".board-container-game");
+export const gameEndUI = document.querySelector(".game-end-ui");
+export const gameEndText = document.querySelector(".game-end-body");
 
 export function renderBoardCell(container, cells = 10) {
   container.replaceChildren();
@@ -92,12 +103,53 @@ export function colorBoardCell(container, coordinates, result) {
   }
 }
 
-export function showGameEndUI() {
+export function renderGameBoard(container, playerBoard, showShips = false) {
+  renderBoardCell(container);
+  const shipsCoordinates = playerBoard.getShipPlacements();
+  const attacksReceived = playerBoard.attacksReceived;
+  const sunkCoordinates = playerBoard.getSunkCoordinates();
+  
+  if(showShips) renderBoardShips(container, shipsCoordinates);
+
+  for(const { coordinates, result } of attacksReceived) {
+    colorBoardCell(container, [coordinates], result);
+  }
+
+  if(sunkCoordinates.length > 0) colorBoardCell(container, sunkCoordinates, "sunk");
+}
+
+export function showSetupBanner(name) {
+  setupHeader.textContent = `${name}'s turn to place ships`
+}
+
+export function showGameBannerText(name) {
+  gameBannerText.textContent = `${name}'s turn to attack`
+}
+
+export function showGameEndUI(name) {
+  gameEndText.textContent = `${name} wins`;
   gameEndUI.showModal();
 }
 
 export function closeGameEndUI() {
   gameEndUI.close();
+}
+
+export function showPassScreen(name) {
+  passScreenHeader.textContent = `Pass device to ${name}`
+  passScreenUI.showModal();
+}
+
+export function closePassScreen() {
+  passScreenUI.close();
+}
+
+export function showBackModal() {
+  backDialog.showModal();
+}
+
+export function closeBackModal() {
+  backDialog.close();
 }
 
 export function showSection(name) {

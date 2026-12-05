@@ -21,6 +21,14 @@ describe("Player", () => {
     expect(player.turn).toBe(false);
   });
 
+  test("RealPlayer defaults to 'Player'", () => {
+    expect(new RealPlayer().name).toBe("Player");
+  });
+
+  test("ComputerPlayer defaults to 'Computer'", () => {
+    expect(new ComputerPlayer().name).toBe("Computer");
+  });
+
   describe("ComputerPlayer.generateAttack", () => {
     test("returns a coordinate pair inside the board", () => {
       const computer = new ComputerPlayer();
