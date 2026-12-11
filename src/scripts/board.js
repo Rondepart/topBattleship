@@ -187,6 +187,15 @@ export class GameBoard {
     return false;
   }
 
+  getUnsunkHitCoordinates() {
+    const hitCoordinates = [];
+    for(const { ship, coordinates } of Object.values(this.ships)) {
+      if(ship.isSunk()) continue;
+      hitCoordinates.push(...coordinates.filter(cell => this.isAlreadyAttacked(cell)));
+    }
+    return hitCoordinates;
+  }
+
   getSunkCoordinates() {
     const sunkShips = [];
     for(const { ship, coordinates } of Object.values(this.ships)) {
