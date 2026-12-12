@@ -41,6 +41,10 @@ export function capitalize(str) {
   return str.charAt(0).toUpperCase() + str.slice(1)
 }
 
+export function renderOrientation(orientationStr) {
+  setupOrientationBtn.textContent = `Orientation: ${capitalize(orientationStr)}`;
+}
+
 export function renderUnplacedShips(container, shipList) {
   container.replaceChildren();
   for(const { shipType, shipLength } of shipList) {

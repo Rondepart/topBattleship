@@ -1,18 +1,22 @@
 import * as UI from "../battleshipUI.js";
 
 let activePlayer = null;
-let dragState = { 
+const initDragState = () => ({
   ship: null,
   orientation: "horizontal"
-}
+});
+
+let dragState = initDragState();
 
 export function showSetupScreen(player) {
+  dragState = initDragState();
   activePlayer = player;
   renderSetup();
   renderSetupShips();
 }
 
 function renderSetup() {
+  UI.renderOrientation(dragState.orientation);
   UI.renderBoardCell(UI.setupBoard);
   UI.showSection("setup");
   UI.showSetupBanner(activePlayer.name);
@@ -45,7 +49,7 @@ function getShipPlacements() {
 
 function changeOrientation() {
   dragState.orientation = dragState.orientation === "horizontal" ? "vertical" : "horizontal";
-  UI.setupOrientationBtn.textContent = `Orientation: ${UI.capitalize(dragState.orientation)}`;
+  UI.renderOrientation(dragState.orientation);
 }
 
 function placeShipsRandomly() {
