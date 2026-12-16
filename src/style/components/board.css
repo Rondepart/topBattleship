@@ -1,0 +1,45 @@
+.board-wrapper {
+  display: flex;
+  gap: 12rem;
+}
+
+.board-container {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  flex: 1;
+  aspect-ratio: 1;
+  max-width: 500px;
+  border: 1px solid black;
+  background-color: var(--color-board-bg);
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid black;
+}
+
+.ship {
+  background-color: var(--color-ship);
+}
+
+.hit {
+  background-color: rgb(232, 63, 63);
+  background-image: url(../../assets/icons/hit.svg);
+}
+
+.sunk {
+  background-color: rgb(145, 25, 25);
+  background-image: url(../../assets/icons/sunk.svg);
+}
+
+.miss {
+  background-color: rgb(14, 48, 98);
+}
+
+.ship-placement {
+  background-color: var(--color-ship);
+}
+
+.invalid-ship-placement {
+  background-color: rgb(184, 29, 29);
+}

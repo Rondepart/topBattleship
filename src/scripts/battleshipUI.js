@@ -9,7 +9,6 @@ export const backBtn = document.querySelector(".back-button");
 export const backConfirmBtn = document.querySelector(".back-confirm-button");
 export const backCancelBtn = document.querySelector(".back-cancel-button");
 // setup
-export const setupHeader = document.querySelector(".setup-header");
 export const passScreenUI = document.querySelector(".pass-screen");
 export const passScreenHeader = document.querySelector(".pass-screen-header");
 export const setupOrientationBtn = document.querySelector(".setup-orientation-button");
@@ -19,10 +18,12 @@ export const setupBoard = document.querySelector(".board-container-setup");
 export const unplacedShips = document.querySelector(".ships-container");
 export const setupConfirmBtn = document.querySelector(".setup-confirm");
 // game
-export const gameBannerText = document.querySelector(".game-banner-text");
 export const gameBoard = document.querySelector(".board-container-game");
 export const gameEndUI = document.querySelector(".game-end-ui");
 export const gameEndText = document.querySelector(".game-end-body");
+// general
+export const header = document.querySelector(".header");
+export const headerBanner = document.querySelector(".header-banner");
 
 export function renderBoardCell(container, cells = 10) {
   container.replaceChildren();
@@ -123,11 +124,11 @@ export function renderGameBoard(container, playerBoard, showShips = false) {
 }
 
 export function showSetupBanner(name) {
-  setupHeader.textContent = `${name}'s turn to place ships`
+  headerBanner.textContent = `${name}'s turn to place ships`;
 }
 
 export function showGameBannerText(name) {
-  gameBannerText.textContent = `${name}'s turn to attack`
+  headerBanner.textContent = `${name}'s turn to attack`;
 }
 
 export function showGameEndUI(name) {
@@ -157,6 +158,7 @@ export function closeBackModal() {
 }
 
 export function showSection(name) {
+  header.hidden = name === "start";
   for(const section of sections) {
     section.hidden = section.dataset.screen !== name;
   }

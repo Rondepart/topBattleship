@@ -7,38 +7,47 @@
 </head>
 <body>
   <div class="layout">
-    <header class="header">
-
+    <header class="header" hidden>
+      <div class="header-start">
+        <button type="button" class="back-button icon-button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 20 20"><title>back-button</title>
+            <path d="M2,12A10,10 0 0,1 12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12M18,11H10L13.5,7.5L12.08,6.08L6.16,12L12.08,17.92L13.5,16.5L10,13H18V11Z" />
+          </svg>
+        </button>
+      </div>
+      <div class="header-mid">
+        <h2 class="header-banner"></h2>
+      </div>
     </header>
     <main class="main-wrapper">
-      <button type="button" class="back-button" hidden>Cancel Game</button>
       <!-- Start screen -->
       <section class="start-screen" data-screen="start">
-        <h2 class="start-header">Choose Gamemode</h2>
-        <button type="button" class="play-single-player">Single-Player</button>
-        <button type="button" class="play-multiplayer-local">Multiplayer (Local)</button>
+        <h1 class="start-header">BATTLESHIP</h1>
+        <div class="start-menu">
+          <h2 class="start-subheader">Choose Gamemode</h2>
+          <button type="button" class="play-single-player">Single-Player</button>
+          <button type="button" class="play-multiplayer-local">Multiplayer (Local)</button>
+        </div>
       </section>
       <!-- Setup screen -->
       <section class="setup-screen" data-screen="setup" hidden>
-        <h2 class="setup-header">Place your ships</h2>
         <div class=setup-buttons>
           <!-- initialized in setupGame renderOrientation() -->
           <button type="button" class="setup-orientation-button" ></button>
           <button type="button" class="setup-randomize-button">Randomize</button>
           <button type="button" class="setup-clear-button">Clear Board</button>
         </div>
-        <div class="board-container board-container-setup"></div>
-        <div class="ships-container">
+        <div class="setup-board-wrapper">
+          <div class="board-container board-container-setup"></div>
+          <div class="ships-container">
+        </div>
 
         </div>
         <button type="button" class="setup-confirm" disabled>Finish Setup</button>
       </section>
       <!-- Game screen -->
       <section class="game-screen" data-screen="game" hidden>
-        <div class="game-banner">
-          <h2 class="game-banner-text"></h2>
-        </div>
-        <div class="board-wrapper">
+        <div class="game-board-wrapper">
           <div class="board-container board-container-game">
             
           </div>
@@ -49,8 +58,10 @@
   <!-- Go back confirmation Dialog -->
   <dialog id="back-dialog" class="back-dialog" closedby="none">
     <h2 class="back-dialog-header">Cancel game?</h2>
-    <button type="button" class="back-confirm-button">Confirm</button>
-    <button type="button" class="back-cancel-button">Cancel</button>
+    <div class="back-dialog-button-wrapper">
+      <button type="button" class="back-confirm-button">Confirm</button>
+      <button type="button" class="back-cancel-button">Cancel</button>
+    </div>
   </dialog>
   <!-- Pass Screen Dialog -->
   <dialog id="pass-screen" class="pass-screen">
@@ -60,9 +71,11 @@
   <!-- Game Over Dialog -->
   <dialog id="game-end-ui" class="game-end-ui" closedby="none">
     <h2>Game Over</h2>
-    <p class="game-end-body"></p>
-    <button type="button" class="restart-game-button">Restart Game</button>
-    <button type="button" class="quit-game-button">Quit</button>
+    <h3 class="game-end-body"></h3>
+    <div class="game-end-dialog-button-wrapper"> 
+      <button type="button" class="restart-game-button">Restart Game</button>
+      <button type="button" class="quit-game-button">Quit</button>
+    </div>
   </dialog>
 </body>
 </html>

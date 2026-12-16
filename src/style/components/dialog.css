@@ -1,0 +1,16 @@
+dialog {
+  border-radius: 16px;
+  border: 1px solid black;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.back-dialog-button-wrapper,
+.game-end-dialog-button-wrapper  {
+  display: flex;
+  justify-content: space-evenly;
+}

@@ -32,7 +32,6 @@ function initPlayers(mode) {
 
   playerStack.push(player2, player1);
   setup.showSetupScreen(playerStack.pop());
-  UI.backBtn.hidden = false;
 }
 
 function resetGame() {
@@ -43,7 +42,6 @@ function resetGame() {
 function quitGame() {
   UI.closeGameEndUI();
   UI.closeBackModal();
-  UI.backBtn.hidden = true;
   UI.showSection("start");
   play.resetGameStatus();
 }

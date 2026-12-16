@@ -1,0 +1,118 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0.5rem;
+  background-color: rgb(19, 25, 66);
+  position: sticky;
+  top: 0;
+  color: var(--color-font-light);
+}
+
+.header-mid {
+  grid-column: 2;
+}
+
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 0.2rem;
+  flex: 1;
+}
+
+/* start screen */
+.start-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0rem, calc((100dvh - 20rem) / 3), 4rem);
+  padding-top: clamp(0rem, calc((100dvh - 25rem) / 2.2), 12rem);
+}
+
+.start-header {
+  padding: 0 0.4rem;
+  border-radius: 2rem;
+  background-color: var(--color-font-bg);
+}
+
+.start-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 20rem;
+}
+
+.start-subheader {
+  padding: 0 0.2rem;
+  border-radius: 16px;
+  background-color: var(--color-font-bg);
+
+}
+.start-menu > button {
+  align-self: center;
+  width: 100%;
+  max-width: 10rem;
+}
+
+/* setup screen */
+.setup-screen {
+  --cell-size: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.setup-board-wrapper { 
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  justify-content: center;
+  gap: clamp(0.2rem, calc((100dvh - 20rem) / 2), 1rem);
+}
+
+.board-container-setup {
+  flex: 1 1 20rem;
+}
+
+.ships-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  border: 1px solid black;
+  min-width: calc(var(--cell-size) * 5);
+  background-color: var(--color-board-bg);
+}
+
+.unplaced-ship {
+  width: calc(var(--cell-size) * 3);
+  height: var(--cell-size);
+  background-color: var(--color-ship);
+  border: 1px solid black;
+}
+
+/* game screen */
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0rem, calc((100dvh - 25rem) / 4), 2rem);
+  padding-top: 1rem;
+}
+
+.game-board-wrapper {
+  display: flex;
+  align-self: stretch; 
+  justify-content: center;
+}

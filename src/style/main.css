@@ -1,69 +1,12 @@
-.layout {
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-}
+/* base */
+@import "./base/reset.css";
+@import "./base/typography.css";
+@import "./base/variable.css";
+@import "./base/global.css";
 
-.main-wrapper {
-  padding: 0px 0.5rem;
-  padding-top: 0.5rem;
-  flex: 1;
-}
+/* components */
+@import "./components/board.css";
+@import "./components/buttons.css";
+@import "./components/dialog.css";
 
-.board-wrapper {
-  display: flex;
-  gap: 12rem;
-}
-
-.board-container {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  flex: 1;
-  aspect-ratio: 1;
-  max-width: 500px;
-  border: 2px solid black;
-}
-
-.cell {
-  aspect-ratio: 1;
-  border: 1px solid black;
-}
-
-.ship {
-  background-color: rgb(90, 90, 90);
-}
-
-.hit {
-  background-color: rgb(214, 69, 69);
-}
-
-.sunk {
-  background-color: rgb(126, 74, 74);
-}
-
-.miss {
-  background-color: rgb(46, 69, 103);
-}
-
-.ships-container {
-  --cell-size: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
-
-.unplaced-ship {
-  width: calc(var(--cell-size) * var(--length, 3));
-  height: var(--cell-size);
-  background-color: rgb(90, 90, 90);
-  border: 1px solid black;
-}
-
-.ship-placement {
-  background-color: rgb(143, 141, 141);
-}
-
-.invalid-ship-placement {
-  background-color: rgb(184, 29, 29);
-}
+@import "./layout.css";

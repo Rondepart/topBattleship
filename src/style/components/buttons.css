@@ -1,0 +1,19 @@
+button {
+  cursor: pointer;
+  border-radius: 1rem;
+}
+
+.icon-button {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.icon-button svg {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: currentColor;
+}
